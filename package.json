@@ -1,0 +1,9 @@
+{
+  "name": "repair-track",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phone repair shop tracker: plain HTML/CSS/JS on Supabase.",
+  "scripts": {
+    "start": "npx --yes serve ."
+  }
+}

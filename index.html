@@ -1,43 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Repair Shop</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="app.css">
-  <script src="lib.js"></script>
+<meta charset="UTF-8">
+<title>RepairTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RepairTrack">
+<meta name="theme-color" content="#27ae60">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+<div id="bar"></div>
+<div id="app"></div>
+<nav id="tabbar"></nav>
 
-<div class="topbar">
-  <span class="brand">REPAIR SHOP</span>
-  <button class="secondary" onclick="signOut()">Sign out</button>
-</div>
-
-<div class="container">
-
-  <h2>What do you want to do?</h2>
-
-  <div class="home-actions">
-    <button onclick="location.href='create.html'">+ Create Repair</button>
-    <button class="secondary" onclick="location.href='finish.html'">Finish Repair</button>
-  </div>
-
-  <p class="muted" style="text-align:center;">
-    Signed in as <span id="who">shop</span>
-  </p>
-
-</div>
-
-<script>
-if (!requireSignIn()) {
-  // requireSignIn() already redirected to login.html.
-  throw new Error("not signed in");
-}
-
-document.getElementById("who").textContent = currentUser();
-</script>
-
+<!-- Order matters: libraries first, pages next, router last. -->
+<script src="vendor/JsBarcode.code128.min.js"></script>
+<script src="vendor/zxing.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/api.js"></script>
+<script src="js/repairs.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/create.js"></script>
+<script src="js/views/finish.js"></script>
+<script src="js/views/payments.js"></script>
+<script src="js/views/queue.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/views/login.js"></script>
+<script src="js/views/manage.js"></script>
+<script src="js/views/lookup.js"></script>
+<script src="js/views/customers.js"></script>
+<script src="js/views/reports.js"></script>
+<script src="js/views/status.js"></script>
+<script src="js/router.js"></script>
 </body>
 </html>
